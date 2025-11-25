@@ -1,0 +1,44 @@
+
+header {background:#000; color:white; padding:18px 40px; display:flex; justify-content:space-between; align-items:center;
+}
+header .logo { font-size:26px; font-weight:bold; 
+}
+header nav a { color:white; margin-left:20px; text-decoration:none; font-size:16px; 
+}
+.banner { width:100%; height:350px; background:url('https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=1600&q=80') center/cover; 
+}
+.section-title { text-align:center; margin-top:40px; font-size:28px; 
+}
+.products { max-width:1200px; margin:30px auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:22px; padding:0 20px; 
+}
+.product { background:white; padding:15px; border-radius:12px; text-align:center; box-shadow:0 4px 10px rgba(0,0,0,0.1); 
+}
+.product img { width:100%; height:250px; object-fit:cover; border-radius:10px; 
+}
+.product h3 { font-size:20px; margin:10px 0; 
+}
+.product .price { color:#c00000; font-size:20px; font-weight:bold; 
+}
+.product button { margin-top:8px; padding:10px 20px; background:black; color:white; border:none; border-radius:6px; cursor:pointer; 
+}
+.cart { max-width:900px; margin:40px auto; background:white; padding:25px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1); 
+}
+.cart-item { display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid #ddd; 
+}
+.cart-item button { padding:5px 10px; background:red; color:white; border:none; border-radius:6px; cursor:pointer; 
+}
+.cart-total { text-align:right; font-size:22px; font-weight:bold; margin-top:15px; 
+}
+#checkout { max-width:900px; margin:40px auto; background:white; padding:25px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1); 
+}
+#checkout input { padding:12px; font-size:16px; border-radius:8px; border:1px solid #ccc; 
+}
+#checkout button { padding:14px; background:black; color:white; border:none; border-radius:8px; font-size:18px; cursor:pointer; margin-top:8px; 
+}
+#success { display:none; padding:40px; text-align:center; 
+}
+#success a { text-decoration:none; color:#000; font-weight:bold; 
+}
+footer { text-align:center; background:#111; color:white; padding:20px; margin-top:40px; 
+}
+

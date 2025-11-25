@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Watch Store - Full Website</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+<div class="logo">WATCH STORE</div>
+<nav>
+<a href="#home">Trang chủ</a>
+<a href="#products">Sản phẩm</a>
+<a href="#cart">Giỏ hàng</a>
+<a href="#checkout">Thanh toán</a>
+</nav>
+</header>
+<div class="banner" id="home"></div>
+<h2 class="section-title" id="products">Sản phẩm nổi bật</h2>
+<div class="products">
+<div class="product">
+<img src="https://donghoduyanh.com/upload_images/images/2023/09/12/Top-100-anh-dong-ho-dep-1.jpg">
+<h3>Rolex Submariner</h3>
+<div class="price">261.594.000₫</div>
+<button>Thêm vào giỏ</button>
+</div>
+<div class="product">
+<img src="https://donghoduyanh.com/upload_images/images/2023/09/12/Top-100-anh-dong-ho-dep-3.jpg">
+<h3>Omega Speedmaster</h3>
+<div class="price">198.000.000₫</div>
+<button>Thêm vào giỏ</button>
+</div>
+<div class="product">
+<img src="https://donghoduyanh.com/upload_images/images/2023/09/12/top-100-anh-dong-ho-dep-nhat-2.jpeg">
+<h3>Patek Philippe Nautilus</h3>
+<div class="price">65.500.000₫</div>
+<button>Thêm vào giỏ</button>
+</div>
+</div>
+<div class="cart" id="cart">
+<h2>Giỏ hàng</h2>
+<div class="cart-item"><span>(Chưa có sản phẩm)</span></div>
+<div class="cart-total">Tổng: 0₫</div>
+</div>
+<section id="checkout">
+<h2 style="text-align:center; margin-bottom:20px;">Thanh toán</h2>
+<form id="checkoutForm" style="display:grid; gap:15px;">
+<input type="text" placeholder="Họ và tên" required>
+<input type="text" placeholder="Số điện thoại" required>
+<input type="text" placeholder="Địa chỉ giao hàng" required>
+<button type="submit">Xác nhận thanh toán</button>
+</form>
+</section>
+<section id="success">
+<h2>Thanh toán thành công!</h2>
+<p>Cảm ơn bạn đã đặt hàng. Chúng tôi sẽ liên hệ với bạn sớm nhất.</p>
+<a href="#home" onclick="goHome()">Quay lại trang chủ</a>
+</section>
+<footer>© 2025 Watch Store |Hotline: 0123456789|Email:contact@watchstore.vn</footer>
+<script>
+// CART LOGIC
+let cart = [];
+function updateCart(){
+const list=document.querySelector('#cart');
+const container=list.querySelector('.cart-item');
+const totalBox=list.querySelector('.cart-total');
+if(cart.length===0){container.innerHTML='<span>(Chưa có sản phẩm)</span>'; totalBox.textContent='Tổng: 0₫'; return;}
+let html=''; let total=0;
+cart.forEach((item,index)=>{html+=`<div class='cart-item'><span>${item.name}</span><span>${item.price.toLocaleString()}₫</span><button onclick='removeItem(${index})'>Xóa</button></div>`; total+=item.price;});
+container.innerHTML=html; totalBox.textContent=`Tổng: ${total.toLocaleString()}₫`;
+}
+function removeItem(index){cart.splice(index,1); updateCart();}
+document.querySelectorAll('.product').forEach(product=>{const btn=product.querySelector('button');btn.addEventListener('click',()=>{const name=product.querySelector('h3').textContent;const price=parseInt(product.querySelector('.price').textContent.replace(/[^0-9]/g,''));cart.push({name,price}); alert(`Đã thêm: ${name}`); updateCart();});});
+
+
+// CHECKOUT LOGIC
+document.getElementById('checkoutForm').addEventListener('submit',function(e){e.preventDefault(); showSuccess();});
+function showSuccess(){document.querySelector('#checkout').style.display='none'; document.querySelector('#success').style.display='block';}
+function goHome(){document.querySelector('#success').style.display='none'; document.querySelector('#banner').scrollIntoView();}
+</script>
+
+
+</body>
+</html>
